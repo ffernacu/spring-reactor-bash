@@ -17,13 +17,14 @@ public class BashServiceImpl implements IBashService{
 
     @Override
     public Mono<BashResponseDTO> save(BashRequestDTO bashRequestDTO) {
-        return iBashRepository.save(iBashMapper.maptoModel(bashRequestDTO))
+        return iBashRepository.findByOperationNumber(bashRequestDTO.operationNumber())
+                .switchIfEmpty(iBashRepository.save(iBashMapper.mapToModel(bashRequestDTO)))
                 .map(iBashMapper::mapToResponse);
     }
 
     @Override
-    public Mono<BashResponseDTO> findById(Integer id) {
-        return iBashRepository.findById(id)
+    public Mono<BashResponseDTO> findByOperationNumber(String operationNumber) {
+        return iBashRepository.findByOperationNumber(operationNumber)
                 .map(iBashMapper::mapToResponse);
     }
 

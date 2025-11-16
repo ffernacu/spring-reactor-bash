@@ -16,15 +16,15 @@ public class BashController {
 
     private final IBashService iBashService;
 
-    @PostMapping("/saveBash")
-    public ResponseEntity<Mono<BashResponseDTO>> saveBash(@RequestBody BashRequestDTO requestDTO, ServerHttpRequest serverRequest){
+    @PostMapping("/save")
+    public ResponseEntity<Mono<BashResponseDTO>> save(@RequestBody BashRequestDTO requestDTO, ServerHttpRequest serverRequest){
         var result = iBashService.save(requestDTO);
         return ResponseEntity.created(serverRequest.getURI()).body(result);
     }
 
-    @GetMapping("/listBash")
-    public ResponseEntity<Mono<BashResponseDTO>> findById(@PathVariable Integer id){
-        var result = iBashService.findById(id);
+    @GetMapping("/find/{operationNumber}")
+    public ResponseEntity<Mono<BashResponseDTO>> findByOperationNumber(@PathVariable String operationNumber){
+        var result = iBashService.findByOperationNumber(operationNumber);
         return ResponseEntity.ok(result);
     }
 

@@ -6,5 +6,5 @@ import reactor.core.publisher.Mono;
 
 public interface IBashService {
     Mono<BashResponseDTO> save(BashRequestDTO bashRequestDTO);
-    Mono<BashResponseDTO> findById(Integer id);
+    Mono<BashResponseDTO> findByOperationNumber(String operationNumber);
 }

@@ -5,11 +5,8 @@ import lombok.Data;
 @Data
 public class BashResponseDTO {
     private Integer bashId;
-    private String customerType;
-    private String customerNumber;
-    private String customerName;
-    private String accountType;
-    private String accountNumber;
+    private String operationNumber;
+    private Integer quantity;
     private Double amount;
 }
 
